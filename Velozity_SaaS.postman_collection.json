@@ -1,0 +1,227 @@
+{
+  "info": {
+    "_postman_id": "2ac38df9-0937-4ca0-bd75-d0f9b9725d84",
+    "name": "Velozity_SaaS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "44026335",
+    "_collection_link": "https://go.postman.co/collection/44026335-2ac38df9-0937-4ca0-bd75-d0f9b9725d84?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "New_Tenant_Create",
+      "item": [
+        {
+          "name": "Register_tenant",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"My Business2\",\r\n  \"slug\": \"my-biz7\",\r\n  \"ownerEmail\": \"[EMAIL_ADDRESS]\",\r\n  \"ownerName\": \"Admin User\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tenants",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tenants"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "User_Create",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "vk_DHkGbU4QOvdcWysJ0mjJc8bPBFS4YQKyOh-z5-Z9",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"[EMAIL_ADDRESS]\",\r\n  \"name\": \"Test Member\",\r\n  \"role\": \"MEMBER\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/tenants/cmn3fe0b10000bsonfu2n313t/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tenants",
+                "cmn3fe0b10000bsonfu2n313t",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List_Users",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "vk_i_bJOJ2Zh-wmfeySu8I8NxOh-jgL3TEzrcyb95wP",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/tenants/cmn4qppab00000tmipfc9i7wk/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tenants",
+                "cmn4qppab00000tmipfc9i7wk",
+                "users"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Rotate_Api",
+      "item": [
+        {
+          "name": "API_Rotate",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "vk_s22cPjdfgmNAfoSQa5PVRiqx6BPEWAPypM62o1bU",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"[EMAIL_ADDRESS]\",\r\n  \"name\": \"Test Member\",\r\n  \"role\": \"MEMBER\"\r\n}\r\n"
+            },
+            "url": {
+              "raw": "http://localhost:3000/tenants/cmn3fe0b10000bsonfu2n313t/api-keys/rotate",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "tenants",
+                "cmn3fe0b10000bsonfu2n313t",
+                "api-keys",
+                "rotate"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "View_Audit",
+      "request": {
+        "method": "GET",
+        "header": []
+      },
+      "response": []
+    },
+    {
+      "name": "Verify_Audit_Trail",
+      "request": {
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "vk_NYRyJlcWJRlaz-jjIil6KI9ltacAAfKMfSuCwL1r",
+              "type": "string"
+            }
+          ]
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/audit/verify",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "audit",
+            "verify"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Metrics",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "x-internal-key",
+            "value": "internal-secret-key-change-in-production",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:3000/metrics",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "3000",
+          "path": [
+            "metrics"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
