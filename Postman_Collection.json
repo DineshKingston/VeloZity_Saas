@@ -1,0 +1,106 @@
+{
+  "info": {
+    "name": "Multi-Tenant API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Tenants",
+      "item": [
+        {
+          "name": "Create Tenant",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/tenants",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Testing Corp\",\n  \"slug\": \"testing-corp\",\n  \"ownerEmail\": \"owner@testing.com\",\n  \"ownerName\": \"Test Owner\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Invite User",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/tenants/{{tenantId}}/users",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@testing.com\",\n  \"name\": \"New User\",\n  \"role\": \"MEMBER\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Rotate API Key",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:3000/tenants/{{tenantId}}/api-keys/rotate",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit",
+      "item": [
+        {
+          "name": "Query Audit Logs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:3000/audit?limit=10",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["audit"],
+              "query": [{ "key": "limit", "value": "10" }]
+            },
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" }
+            ]
+          }
+        },
+        {
+          "name": "Verify Audit Chain",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/audit/verify",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{apiKey}}" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Observability",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/health",
+            "header": [
+              { "key": "x-internal-key", "value": "internal-secret-key-change-in-production" }
+            ]
+          }
+        },
+        {
+          "name": "Metrics",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:3000/metrics",
+            "header": [
+              { "key": "x-internal-key", "value": "internal-secret-key-change-in-production" }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
